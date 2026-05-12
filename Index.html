@@ -255,10 +255,10 @@
     <script type="module">
         // Import the core Firebase functions
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
-        // Import Firestore (The database for your buses, tickets, and routes)
+        
         import { getFirestore, doc, getDoc, setDoc, enableIndexedDbPersistence } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
         
-        // Your specific config from your screenshot
+    
         const firebaseConfig = {
     apiKey: "AIzaSyBFTaBNX7p3VVWNjyYc8mfz9HNeWAxsmM4",
     authDomain: "smart-bus-transport-management.firebaseapp.com",
@@ -273,7 +273,7 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
         
-        // 🛑 CRITICAL: Enable Offline Mode so no data is lost during trips
+
         enableIndexedDbPersistence(db).catch((err) => {
             console.error("Persistence failed:", err.code);
         });
