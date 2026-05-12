@@ -1,0 +1,992 @@
+/* ==========================================
+   1. CORE APP COLORS & RESET (MUST BE AT TOP!)
+   ========================================== */
+:root {
+    --primary: #1e40af;
+    --primary-light: #3b82f6;
+    --success: #10b981;
+    --danger: #ef4444;
+    --dark: #0f172a;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #334155;
+}
+
+* { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+.hidden { display: none !important; }
+.active { display: block; }
+.mt-10 { margin-top: 10px; }
+.flex-gap { display: flex; gap: 10px; }
+
+/* ==========================================
+   2. GLOBAL BUTTON STYLES
+   ========================================== */
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-size: 14px; font-weight: 600; }
+input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; outline: none; }
+
+button { padding: 10px 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+.primary-btn { background: var(--primary) !important; color: white !important; width: 100%; }
+.action-btn { background: var(--success) !important; color: white !important; }
+.danger-btn { background: var(--danger) !important; color: white !important; }
+
+
+/* Auth Screen */
+/* ==========================================
+   SMART-BUS "MIDNIGHT CYBER" MOTION POSTER 
+   ========================================== */
+.auth-bg {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: #040914; 
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+/* 1. THE DIGITAL HIGHWAY (Glowing Cyan Lines) */
+.auth-bg::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -50%;
+    width: 200%; height: 100%;
+    background: 
+        linear-gradient(90deg, transparent 49%, rgba(6, 182, 212, 0.25) 50%, transparent 51%),
+        repeating-linear-gradient(0deg, transparent 0 50px, rgba(6, 182, 212, 0.15) 50px 52px);
+    background-size: 100% 100%, 100% 100px;
+    transform: rotateX(60deg) translateY(-10%);
+    transform-origin: top;
+    animation: highwayDrive 1s linear infinite;
+    z-index: 1;
+}
+
+@keyframes highwayDrive {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 0 0, 0 100px; }
+}
+
+/* 2. KINETIC NEON STREAKS (Cyan & Purple passing lights) */
+.dimming-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 2;
+    overflow: hidden;
+    background: radial-gradient(circle at center, transparent 30%, #040914 90%);
+    pointer-events: none !important; 
+}
+
+.dimming-overlay::after {
+    content: ''; position: absolute; width: 3px; height: 300px;
+    background: linear-gradient(to bottom, transparent, #06b6d4, transparent);
+    left: 20%; top: -300px; filter: blur(2px); opacity: 0.7;
+    animation: lightStreak 2.5s ease-in infinite;
+}
+
+.dimming-overlay::before {
+    content: ''; position: absolute; width: 4px; height: 400px;
+    background: linear-gradient(to bottom, transparent, #8b5cf6, transparent);
+    right: 15%; top: -400px; filter: blur(4px); opacity: 0.5;
+    animation: lightStreak 3.2s ease-in infinite 1s;
+}
+
+@keyframes lightStreak {
+    0% { transform: translateY(0) scaleY(1); opacity: 0; }
+    50% { opacity: 0.9; }
+    100% { transform: translateY(120vh) scaleY(2); opacity: 0; }
+}
+
+/* 3. THE "HOLOGRAPHIC CRYSTAL" CARD */
+.auth-card { 
+    position: relative;
+    z-index: 9999 !important;
+    width: 90%; 
+    max-width: 380px; 
+    padding: 45px 35px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border-radius: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(6, 182, 212, 0.05);
+    animation: cardFloat 4s ease-in-out infinite alternate;
+    pointer-events: auto !important; 
+}
+
+@keyframes cardFloat {
+    from { transform: translateY(0); box-shadow: 0 40px 100px rgba(0,0,0,0.8); }
+    to { transform: translateY(-15px); box-shadow: 0 60px 120px rgba(6, 182, 212, 0.15); }
+}
+
+/* 4. PREMIUM UI ELEMENTS */
+.auth-card .auth-tabs { 
+    display: flex; gap: 8px; margin-bottom: 35px;
+    background: rgba(0,0,0,0.4); padding: 6px; border-radius: 16px;
+}
+
+.auth-card .auth-tabs button { 
+    flex: 1; padding: 12px 2px; border-radius: 12px; font-size: 12px; font-weight: 800;
+    color: #ffffff; background: rgba(255, 255, 255, 0.15); 
+    text-transform: uppercase; letter-spacing: 1px;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid transparent; cursor: pointer;
+}
+
+.auth-card .auth-tabs button.active { 
+    background: #06b6d4; color: #000000; border: 1px solid #67e8f9;
+    box-shadow: 0 8px 15px rgba(6, 182, 212, 0.4);
+}
+
+.auth-card .form-group label { color: rgba(255,255,255,0.9); }
+
+.auth-card input {
+    background: rgba(0,0,0,0.5) !important; border: 1px solid rgba(255,255,255,0.2) !important;
+    color: #ffffff !important; border-radius: 16px; padding: 18px; margin-bottom: 20px;
+    font-size: 16px; transition: 0.3s;
+}
+
+.auth-card input:focus {
+    border-color: #06b6d4 !important; background: rgba(0,0,0,0.7) !important;
+    box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.25) !important; 
+}
+
+.auth-card .primary-btn {
+    background: linear-gradient(135deg, #06b6d4, #3b82f6, #06b6d4);
+    background-size: 200% auto; color: white; border: none; border-radius: 18px;
+    padding: 20px; width: 100%; font-size: 16px; font-weight: 900; letter-spacing: 2px;
+    text-transform: uppercase; box-shadow: 0 15px 30px rgba(6, 182, 212, 0.4);
+    animation: gradientShift 3s linear infinite; cursor: pointer;
+}
+
+@keyframes gradientShift { to { background-position: 200% center; } }
+.auth-card .primary-btn:active { transform: scale(0.96); }
+
+
+#form-scroll-area::-webkit-scrollbar { width: 0px; background: transparent; }
+
+
+.top-nav { background: var(--dark); color: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.top-nav button { background: transparent; color: white; margin-left: 5px; padding: 8px 12px;}
+.top-nav button:hover { background: rgba(255,255,255,0.1); }
+
+/* Admin Layout */
+.admin-layout { display: flex; min-height: 100vh; flex-wrap: wrap; }
+.sidebar { width: 250px; background: var(--dark); color: white; padding: 20px; flex-shrink: 0; }
+.logo-text { font-size: 20px; font-weight: bold; margin-bottom: 30px; color: white; }
+.side-nav button { display: block; width: 100%; text-align: left; background: transparent; color: #cbd5e1; margin-bottom: 10px; padding: 12px; }
+.side-nav button:hover { background: #1e293b; color: white; }
+.admin-workspace { flex: 1; padding: 30px; overflow-y: auto; width: 100%; }
+
+/* Cards & Grids */
+.container { padding: 30px 5%; }
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+.card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 4px solid var(--primary); overflow-wrap: break-word;}
+.badge { padding: 4px 8px; border-radius: 12px; font-size: 12px; background: #e0f2fe; color: #0369a1; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; background: white; margin-top: 15px; border-radius: 8px; overflow: hidden; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #f1f5f9; }
+th { background: #f8fafc; color: #475569; }
+
+/* Modal */
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal-content { background: white; padding: 30px; border-radius: 12px; width: 90%; max-width: 400px; }
+
+/* --- 3D DEPTH TRACKING UI --- */
+.tracking-wrapper {
+    background: linear-gradient(145deg, #ffffff, #f1f5f9);
+    padding: 30px 25px;
+    border-radius: 24px;
+   
+    box-shadow: 
+        0 20px 40px rgba(0,0,0,0.1), 
+        0 10px 15px rgba(0,0,0,0.05),
+        inset 0 4px 0 rgba(255,255,255,1),
+        inset 0 -4px 10px rgba(0,0,0,0.02);
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+    animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tracker-header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px dashed #cbd5e1;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.tracker-container {
+    position: relative;
+    padding-left: 45px;
+    z-index: 1;
+}
+
+/* 3D Physical Tube (The Background Track Line) */
+.tracker-container::before {
+    content: '';
+    position: absolute;
+    left: 14px; top: 10px; bottom: 20px;
+    width: 6px;
+    background: linear-gradient(to right, #cbd5e1, #f8fafc, #cbd5e1);
+    border-radius: 6px;
+    box-shadow: 
+        inset 1px 1px 3px rgba(0,0,0,0.2), 
+        2px 0 5px rgba(0,0,0,0.05);
+}
+
+.track-stop {
+    position: relative;
+    padding-bottom: 45px;
+    display: flex;
+    flex-direction: column;
+}
+
+.track-stop:last-child { padding-bottom: 0; }
+
+.stop-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: #94a3b8;
+    transition: all 0.3s ease;
+}
+
+.time-label {
+    font-size: 13px;
+    margin-top: 6px;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+}
+
+/* 3D Physical Pegs (Default Future Stops) */
+.track-stop::before {
+    content: '';
+    position: absolute;
+    left: -33px; top: 5px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffffff, #e2e8f0);
+    border: 1px solid #cbd5e1;
+    
+    box-shadow: 
+        inset 2px 2px 4px rgba(255,255,255,1),
+        inset -2px -2px 4px rgba(0,0,0,0.1),
+        0 3px 5px rgba(0,0,0,0.1);
+    z-index: 2;
+}
+
+/* --- 3D PASSED STOPS (Glowing Green Tube) --- */
+.track-stop.passed .stop-name { color: #334155; }
+.track-stop.passed .time-label { color: var(--success); font-weight: 600; }
+.track-stop.passed::before {
+    background: radial-gradient(circle at 30% 30%, #34d399, var(--success));
+    border: none;
+    box-shadow: 
+        inset -2px -2px 4px rgba(0,0,0,0.2),
+        0 4px 8px rgba(16, 185, 129, 0.4);
+}
+.track-stop.passed::after {
+    content: '';
+    position: absolute;
+    left: -27px; top: 20px;
+    width: 6px; height: calc(100% + 15px);
+    background: linear-gradient(to right, #10b981, #6ee7b7, #10b981);
+    box-shadow: 0 0 10px rgba(16,185,129,0.3);
+    z-index: 1;
+}
+
+/* --- 3D CURRENT STOP (Floating Shiny Sphere) --- */
+.track-stop.current .stop-name {
+    color: #0f172a;
+    font-size: 22px;
+    font-weight: 800;
+    transform: translateX(5px);
+    text-shadow: 1px 1px 0px rgba(255,255,255,1);
+}
+
+.track-stop.current .time-label {
+    color: white;
+    font-weight: 700;
+    background: linear-gradient(145deg, var(--primary), var(--primary-light));
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    width: fit-content;
+    margin-top: 10px;
+    box-shadow: 0 4px 10px rgba(37,99,235,0.3);
+}
+
+@keyframes float3D {
+    0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 10px 15px rgba(37, 99, 235, 0.4), inset -3px -3px 8px rgba(0,0,0,0.3); }
+    50% { transform: translateY(-8px) scale(1.05); box-shadow: 0 20px 25px rgba(37, 99, 235, 0.2), inset -3px -3px 8px rgba(0,0,0,0.3); }
+}
+
+/* The 3D Bus Sphere */
+.track-stop.current::before {
+    content: '🚍';
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: -48px; top: -5px;
+    width: 38px; height: 38px;
+
+    background: radial-gradient(circle at 30% 30%, #93c5fd, var(--primary));
+    border-radius: 50%;
+    z-index: 3;
+    animation: float3D 2.5s infinite ease-in-out;
+}
+
+
+
+.login-logo {
+    width: 100%;     
+    height: 180px;     
+    object-fit: cover;   
+    border-radius: 8px;   
+    margin-bottom: 20px; 
+    display: block;
+}
+/* --- MOBILE TABLE SCROLLING FIX --- */
+.card table {
+    min-width: max-content; 
+}
+
+.card th, .card td {
+    white-space: nowrap;
+    padding-right: 20px;
+}
+/* ==========================================
+   MODERN PASSENGER THEME & ICON BAR
+   ========================================== */
+
+.card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Glassmorphism Bottom Nav Bar */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    box-shadow: 0 -5px 25px rgba(0,0,0,0.06);
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+    z-index: 9999;
+}
+
+/* Nav Bar Icons */
+.nav-item {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #94a3b8; /* Soft grey */
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 5px 10px;
+}
+
+.nav-item i {
+    font-size: 22px;
+    margin-bottom: 6px;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Active Icon Animation */
+.nav-item.active {
+    color: #2563eb; /* Bright Blue */
+}
+
+.nav-item.active i {
+    transform: translateY(-4px) scale(1.15);
+    color: #2563eb;
+    text-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+
+#passenger-dashboard {
+    padding-bottom: 85px; 
+}
+/* --- VISUAL SEAT MAP --- */
+.seat {
+    background: #dcfce3;
+    color: #166534;
+    border: 2px solid #22c55e;
+    padding: 10px 5px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.seat:hover { background: #bbf7d0; transform: scale(1.05); }
+.seat.booked { background: #fee2e2; color: #b91c1c; border-color: #ef4444; opacity: 0.6; cursor: not-allowed; }
+.seat.booked:hover { transform: none; }
+.seat.selected { background: var(--primary); color: white; border-color: var(--dark); transform: scale(1.1); box-shadow: 0 4px 10px rgba(30,64,175,0.4); }
+.aisle { width: 20px; } 
+/* ==========================================
+   SMOOTH NATIVE APP TRANSITIONS
+   ========================================== */
+.app-transition {
+    animation: slideInFade 0.35s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes slideInFade {
+    from { 
+        opacity: 0; 
+        transform: translateX(30px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateX(0); 
+    }
+}
+/* ==========================================
+   PAYMENT PROCESSING SPINNER
+   ========================================== */
+.spinner-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 10; border-radius: 12px;
+}
+
+.spinner {
+    width: 50px; height: 50px;
+    border: 5px solid #e2e8f0;
+    border-top: 5px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes spin { 
+    0% { transform: rotate(0deg); } 
+    100% { transform: rotate(360deg); } 
+}
+
+.success-checkmark {
+    font-size: 50px; 
+    color: var(--success);
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn { 
+    0% { transform: scale(0); opacity: 0; } 
+    100% { transform: scale(1); opacity: 1; } 
+}
+/* ==========================================
+   MODERN PASSENGER ICON BAR (GLASSMORPHISM)
+   ========================================== */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    box-shadow: 0 -5px 25px rgba(0,0,0,0.06);
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+    z-index: 9999;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #94a3b8; /* Soft grey */
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 5px 10px;
+}
+
+.nav-item i {
+    font-size: 22px;
+    margin-bottom: 6px;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Make the active icon "pop" up and glow blue */
+.nav-item.active {
+    color: #2563eb;
+}
+
+.nav-item.active i {
+    transform: translateY(-4px) scale(1.15);
+    color: #2563eb;
+    text-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+
+#passenger-dashboard {
+    padding-bottom: 85px; 
+}
+/* ==========================================
+   MODERN ADMIN SIDEBAR ICONS
+   ========================================== */
+.side-nav button { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    width: 100%; 
+    background: transparent; 
+    color: #cbd5e1; 
+    margin-bottom: 8px; 
+    padding: 12px 15px; 
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+
+.side-nav button i {
+    font-size: 18px;
+    width: 20px; 
+    text-align: center;
+}
+
+
+.side-nav button:hover { 
+    background: #1e293b; 
+    color: white; 
+    transform: translateX(5px);
+}
+
+
+.side-nav .action-btn, .side-nav .danger-btn {
+    transform: none;
+    border-radius: 6px;
+}
+.side-nav .action-btn:hover, .side-nav .danger-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+/* ==========================================
+   PREMIUM MESH GRADIENT BACKGROUND
+   ========================================== */
+body {
+    background-color: #f8fafc;
+ 
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.12) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(16, 185, 129, 0.12) 0px, transparent 50%);
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+/* ==========================================
+   FROSTED GLASS CARDS (GLASSMORPHISM)
+   ========================================== */
+.card {
+
+    background: rgba(255, 255, 255, 0.75) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+    border-radius: 16px;
+}
+
+
+.top-nav, #admin-dashboard > div:first-child {
+    background: rgba(15, 23, 42, 0.85) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+/* ==========================================
+   PREMIUM FLOATING ACTION MENU
+   ========================================== */
+.fab-container {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.fab-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(0.9);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(15, 23, 42, 0.85); /* Dark Glass */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+.fab-menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.fab-item {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    text-align: left;
+}
+
+.fab-item:hover, .fab-item.active {
+    background: rgba(59, 130, 246, 0.3); /* SmartBus Blue Glow */
+    color: #60a5fa;
+}
+
+.fab-item i {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+}
+
+
+
+.fab-btn {
+    width: 75px;  
+    height: 75px; 
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #3b82f6);
+    color: white;
+    border: none;
+    font-size: 34px; 
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.5);
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#passenger-dashboard {
+    padding-bottom: 110px !important; 
+}
+
+
+.fab-container {
+    z-index: 9999 !important;
+}
+
+
+.modal {
+    z-index: 10000 !important;
+    display: none; /* Default state */
+}
+
+.modal.active, .modal:not(.hidden) {
+    display: flex !important;
+}
+
+.card button, .action-btn, .primary-btn {
+    position: relative;
+    z-index: 10; 
+    cursor: pointer !important;
+    pointer-events: auto !important;
+}
+
+
+#p-content {
+    padding-bottom: 120px !important;
+}
+
+.fab-container {
+    pointer-events: none !important;
+}
+
+
+.fab-btn, .fab-menu, .fab-item {
+    pointer-events: auto !important;
+}
+
+
+.modal {
+    z-index: 99999 !important;
+}
+/* ==========================================
+   OFFICIAL ETM HARDWARE UI (Conductor Only)
+   ========================================== */
+.etm-hardware {
+
+    width: 100%;
+    max-width: 400px; 
+    height: 85vh;
+    max-height: 750px;
+    margin: 0 auto;
+    background: #0f172a; 
+    color: white;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    border: 12px solid #1e293b; 
+    border-radius: 16px;
+    border-bottom: 40px solid #1e293b; 
+    overflow: hidden; 
+}
+
+/* The ETM System Status Bar */
+.etm-status {
+    background: #000000;
+    color: #cbd5e1;
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-family: monospace;
+    border-bottom: 2px solid #334155;
+}
+
+.etm-body {
+    flex: 1;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Chunky Hardware Grid Buttons */
+.etm-dest-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.etm-dest-btn {
+    background: #1e293b;
+    border: 2px solid #334155;
+    color: #94a3b8;
+    padding: 16px 5px;
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 13px;
+    text-transform: uppercase;
+    transition: 0.1s;
+}
+
+.etm-dest-btn.selected {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: white;
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.5);
+}
+
+.etm-pax-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1e293b;
+    padding: 12px 15px;
+    border-radius: 8px;
+}
+
+.etm-pax-btn {
+    background: #334155;
+    border: none;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 6px;
+    font-size: 24px;
+    font-weight: bold;
+}
+.etm-pax-btn:active { background: #475569; transform: scale(0.95); }
+
+.etm-action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: auto; 
+}
+
+.etm-print-btn { background: #dc2626; color: white; border: none; padding: 18px; border-radius: 8px; font-weight: 900; font-size: 16px; grid-column: span 2; }
+.etm-print-btn:active { background: #b91c1c; transform: scale(0.98); }
+
+.etm-shakti-btn { background: #db2777; color: white; border: none; padding: 15px; border-radius: 8px; font-weight: 900; font-size: 13px; }
+.etm-qr-btn { background: #10b981; color: white; border: none; padding: 15px; border-radius: 8px; font-weight: 900; font-size: 13px; }
+/* ==========================================
+   🛑 FIX FOR MISALIGNED / SQUISHED INPUT BOXES
+   ========================================== */
+.auth-card .form-group {
+    display: block !important; 
+    width: 100% !important;
+    margin-bottom: 20px !important;
+}
+
+.auth-card .form-group label {
+    display: block !important; 
+    width: 100% !important;
+    text-align: left !important;
+    margin-bottom: 8px !important;
+}
+
+.auth-card input {
+    display: block !important;
+    width: 100% !important; 
+    box-sizing: border-box !important;
+}
+.card-pro { background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.bus-label { font-weight: 900; color: #0f172a; font-size: 18px; margin-right: 10px; }
+.badge-pro { font-size: 11px; padding: 4px 8px; border-radius: 6px; font-weight: bold; }
+.badge-pro.fastest { background: #eff6ff; color: #2563eb; }
+.badge-pro.warning { background: #fef2f2; color: #ef4444; }
+.route-info { margin: 15px 0; }
+.stop-row { display: flex; align-items: center; gap: 15px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot.green { background: #10b981; }
+.dot.red { background: #ef4444; }
+.route-line-vertical { width: 2px; height: 20px; background: #e2e8f0; margin-left: 4px; }
+.card-footer-stats { display: flex; justify-content: space-between; background: #f8fafc; padding: 12px; border-radius: 12px; margin-top: 15px; }
+.stat-item { text-align: center; }
+.stat-item .label { display: block; font-size: 10px; color: #64748b; font-weight: bold; }
+.stat-item .value { font-weight: 800; font-size: 15px; }
+.booking-btn-main { width: 100%; margin-top: 15px; padding: 14px; border: none; border-radius: 10px; background: #0f172a; color: white; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.booking-btn-main:disabled { background: #cbd5e1; cursor: not-allowed; }
+/* ==========================================
+   🌙 SYSTEM-WIDE DARK MODE OVERRIDE
+   ========================================== */
+body.dark-mode {
+    --bg: #0b1120;
+    --card: #152033;
+    --text: #f1f5f9;
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+}
+
+/* Force Cards and Nav Bars to Dark */
+body.dark-mode .card, 
+body.dark-mode .bottom-nav,
+body.dark-mode #form-scroll-area,
+body.dark-mode .tracking-wrapper,
+body.dark-mode table {
+    background: var(--card) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, 
+body.dark-mode p, body.dark-mode span:not(.badge), 
+body.dark-mode b, body.dark-mode label, body.dark-mode td, 
+body.dark-mode th {
+    color: var(--text) !important;
+}
+
+
+body.dark-mode div[style*="background: #f8fafc"],
+body.dark-mode div[style*="background:#f8fafc"],
+body.dark-mode div[style*="background: white"],
+body.dark-mode div[style*="background:white"] {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+
+body.dark-mode input, body.dark-mode select, body.dark-mode textarea {
+    background: #0f172a !important;
+    color: white !important;
+    border: 1px solid #334155 !important;
+}
+
+
+body.dark-mode #thermal-ticket {
+    background: #e2e8f0 !important;
+    color: black !important;
+}
+body.dark-mode #thermal-ticket span, body.dark-mode #thermal-ticket div {
+    color: black !important;
+}
+
+ 
+/* ==========================================
+   🟠 ORANGE BUTTONS ONLY (Targeted)
+   ========================================== */
+
+/* 1. Standard buttons inside your pages */
+.primary-btn {
+    background: #f97316 !important; /* Bright Orange */
+    color: #ffffff !important;
+    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3) !important;
+}
+
+/* 2. The Floating Plus Button (FAB) */
+.fab {
+    background-color: #f97316 !important; 
+    color: white !important;
+    box-shadow: 0 5px 20px rgba(249, 115, 22, 0.5) !important;
+}
+
+/* 3. The Sub-Menu Buttons that pop out */
+.fab-menu-item {
+    color: #f97316 !important; /* Orange text/icons */
+    border: 1px solid rgba(249, 115, 22, 0.3) !important;
+}
+
+/* Hover effect for sub-menu items */
+.fab-menu-item:hover {
+    background-color: #f97316 !important;
+    color: white !important;
+}
