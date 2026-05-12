@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBus Transport Management</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+</head>
+
+<body>
+<button onclick="toggleTheme()" style="position: fixed; bottom: 25px; left: 25px; z-index: 100000; width: 45px; height: 45px; border-radius: 50%; background: #1e293b; border: 2px solid #334155; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; transition: 0.3s;">
+    <i id="theme-icon" class="fa-solid fa-moon" style="color: #f8fafc; font-size: 18px;"></i>
+</button>
+
+
+
+<div id="auth-section" class="view-section auth-bg app-transition" style="position: relative; z-index: 1;">
+    
+    <div class="dimming-overlay" style="pointer-events: none !important; z-index: 2;"></div>
+
+    <div class="auth-card" style="position: relative; z-index: 9999 !important; pointer-events: auto !important;">
+        
+        <h2 id="auth-title" style="text-align: center; margin-top: 0; margin-bottom: 25px; font-weight: 900; font-size: 22px; letter-spacing: 2px;">WELCOME </h2>
+
+        <div class="auth-tabs" style="pointer-events: auto !important;">
+            <button class="active" onclick="setAuthMode(event, 'passenger')" id="tab-passenger">Passenger</button>
+            <button onclick="setAuthMode(event, 'conductor')" id="tab-conductor">Conductor</button>
+            <button onclick="setAuthMode(event, 'admin')" id="tab-admin">Admin</button>
+        </div>
+
+        <div id="form-scroll-area" style="max-height: 40vh; overflow-y: auto; padding-right: 5px; margin-bottom: 15px; pointer-events: auto !important;">
+            
+            <div id="signup-fields" class="hidden">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="auth-name" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="auth-true-email" placeholder="example@gmail.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="auth-phone" placeholder="Enter 10-digit number">
+                </div>
+                <div class="form-group">
+                    <label>Home Address / City</label>
+                    <input type="text" id="auth-address" placeholder="Enter your city or address">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label id="label-username">Username / ID</label>
+                <input type="text" id="auth-email" placeholder="Passenger Username">
+            </div>
+            <div class="form-group">
+                <label id="label-password">Password </label>
+                <input type="password" id="auth-pass" placeholder="Enter Password">
+            </div>
+            
+        </div> 
+        
+       <button type="button" class="primary-btn" id="auth-btn" onclick="processAuth()" style="position: relative; z-index: 10000 !important; pointer-events: auto !important; cursor: pointer !important;">SECURE LOGIN</button>
+
+
+         <div style="text-align: center; margin-top: 25px; font-size: 14px; pointer-events: auto !important; position: relative; z-index: 10000;">
+        <span style="color: rgba(255,255,255,0.6);" id="toggle-text">Don't have an account?</span>
+        
+        <span onclick="toggleSignUpMode()" id="toggle-link" style="color: #06b6d4; font-weight: bold; cursor: pointer; margin-left: 8px; transition: 0.3s; display: inline-block; padding: 5px;">Create Account</span>
+    </div>
+</div>
+
+</div>
+ <section id="passenger-dashboard" class="hidden view-section">
+        <div style="background: var(--dark); color: white; padding: 15px 5%; display:flex; justify-content:space-between; align-items:center; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+            <h2 style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 1px;"> Passengers</h2>
+            <div style="display:flex; gap:15px; align-items:center;">
+                <button onclick="showNotifications()" style="position: relative; background: transparent; color: white; border: none; font-size: 22px; padding: 0;">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notif-badge" style="display:none; position:absolute; top:-5px; right:-5px; background:#ef4444; color:white; border-radius:50%; padding:2px 5px; font-size:10px; font-weight:bold; border: 2px solid var(--dark);">New</span>
+                </button>
+                <button onclick="logout()" style="background: transparent; color: #ef4444; border: none; font-size: 22px; padding: 0;"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+        </div>
+
+        <div class="fab-container">
+            <div id="p-fab-menu" class="fab-menu">
+                <button onclick="pNav('home'); toggleMenu('p')" class="fab-item active"><i class="fa-solid fa-magnifying-glass"></i><span>Search Buses</span></button>
+                <button onclick="pNav('bookings'); toggleMenu('p')" class="fab-item"><i class="fa-solid fa-ticket"></i><span>My Tickets</span></button>
+                <button onclick="pNav('tracking'); toggleMenu('p')" class="fab-item"><i class="fa-solid fa-location-crosshairs"></i><span>Live Track</span></button>
+                <button onclick="pNav('timetable'); toggleMenu('p')" class="fab-item"><i class="fa-solid fa-calendar-days"></i><span>Timetable</span></button>
+<button onclick="pNav('tourist'); toggleMenu('p')" class="fab-item">
+    <i class="fa-solid fa-suitcase-rolling"></i><span>Tourist</span>
+</button>
+
+
+                <button onclick="pNav('alerts'); toggleMenu('p')" class="fab-item"><i class="fa-solid fa-bell"></i><span>Live Alerts</span></button>
+                <button onclick="pNav('profile'); toggleMenu('p')" class="fab-item"><i class="fa-solid fa-user"></i><span>Profile</span></button>
+                <button onclick="pNav('support'); toggleMenu('p')" class="fab-item">
+    <i class="fa-solid fa-headset"></i>
+    <span>Support</span></button>
+            </div>
+            
+            <button id="p-fab-btn" class="fab-btn" onclick="toggleMenu('p')">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+        </div>
+
+        <div id="p-content" class="container"></div>
+    </section>
+
+    <section id="admin-dashboard" class="hidden view-section" style="position: relative;">
+        
+        <div style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.05; z-index: 0; pointer-events: none;">
+            <img src="logo.png" style="width: 350px; filter: grayscale(100%);">
+        </div>
+        <div style="background: var(--dark); color: white; padding: 15px 5%; display:flex; justify-content:space-between; align-items:center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: relative; z-index: 10;">
+            <h2 style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 1px; display: flex; align-items: center;">
+                <img src="logo.png" style="height: 32px; width: 32px; object-fit: contain; margin-right: 10px; mix-blend-mode: screen;">
+                MLT Admin
+            </h2>
+            <div style="display:flex; gap:20px; align-items:center;">
+                <button onclick="exportData()" style="background: transparent; color: #10b981; border: none; font-size: 20px; padding: 0;"><i class="fa-solid fa-cloud-arrow-down"></i></button>
+                <button onclick="logout()" style="background: transparent; color: #ef4444; border: none; font-size: 20px; padding: 0;"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+        </div>
+        
+        <div id="a-content" class="container" style="padding-bottom: 85px; position: relative; z-index: 2;"></div>
+    </section>
+    <section id="conductor-dashboard" class="hidden view-section" style="background-color: #f8fafc; min-height: 100vh;">
+        
+        <div style="background: #0f172a; color: white; padding: 15px 5%; display:flex; justify-content:space-between; align-items:center; box-shadow: 0 4px 10px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 50;">
+            <h2 style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 1px; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-id-badge" style="color:#f59e0b;"></i> Conductor Panel
+            </h2>
+            <button onclick="logout()" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); font-size: 16px; padding: 8px 12px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 5px; font-weight: bold;">
+                <i class="fa-solid fa-right-from-bracket"></i> Exit
+            </button>
+        </div>
+
+        <div id="c-content" class="container" style="padding-top: 20px; padding-bottom: 80px;">
+            </div>
+
+    </section>
+
+
+    <div id="payment-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Secure Payment</h2>
+            <div id="payment-details"></div>
+            <input type="text" placeholder="Card Number (Mock Data)" class="mt-10">
+            <div class="flex-gap mt-10">
+                <button class="primary-btn" onclick="finalizeBooking()">Pay & Book</button>
+                <button class="danger-btn" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>✏️ Edit Route</h2>
+            <div class="form-group">
+                <label>Route Name</label>
+                <input type="text" id="edit-rname">
+            </div>
+            <div style="display:flex; gap:10px;">
+                <div class="form-group" style="flex:1;">
+                    <label>Distance (km)</label>
+                    <input type="number" id="edit-rdist">
+                </div>
+                <div class="form-group" style="flex:1;">
+                    <label>Fare/Stop (₹)</label>
+                    <input type="number" id="edit-rprice">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Stops (separated by commas)</label>
+                <textarea id="edit-rstops" rows="4" style="resize:vertical; line-height: 1.5;"></textarea>
+            </div>
+            <input type="hidden" id="edit-rindex">
+            <div class="flex-gap mt-10">
+                <button class="action-btn" onclick="saveEditedRoute()">Save Changes</button>
+                <button class="danger-btn" onclick="closeEditModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ticket-modal" class="modal hidden">
+        <div class="modal-content" style="background: #f1f5f9; border: 2px dashed #cbd5e1; border-radius: 16px; padding: 0; overflow: hidden; max-width: 350px;">
+            <div style="background: linear-gradient(135deg, var(--dark), var(--primary)); color: white; padding: 20px; text-align: center;">
+                <h2 style="margin: 0; font-size: 24px; font-weight: 900; letter-spacing: 1px;">🚍 SmartBus</h2>
+                <p style="margin: 5px 0 0 0; opacity: 0.8; font-size: 12px; text-transform: uppercase; letter-spacing: 2px;">Official Boarding Pass</p>
+            </div>
+            <div style="padding: 25px 20px;">
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <div style="background: white; padding: 10px; border-radius: 12px; display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                        <img id="ticket-qr" src="" alt="QR Code" style="width: 140px; height: 140px;">
+                    </div>
+                    <p id="ticket-id-display" style="font-family: monospace; font-size: 18px; font-weight: 900; margin-top: 15px; color: #0f172a; letter-spacing: 1px;"></p>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 10px; border-left: 4px solid var(--primary);">
+                    <p style="margin: 0 0 5px 0; font-size: 12px; color: #64748b; font-weight: bold; text-transform: uppercase;">Passenger</p>
+                    <p id="ticket-name" style="margin: 0 0 15px 0; font-weight: 900; font-size: 18px; color: #0f172a;"></p>
+                    <p style="margin: 0 0 5px 0; font-size: 12px; color: #64748b; font-weight: bold; text-transform: uppercase;">Journey</p>
+                    <p id="ticket-route" style="margin: 0 0 15px 0; font-weight: 800; font-size: 16px; color: #3b82f6;"></p>
+                    <div style="display: flex; justify-content: space-between; border-top: 1px dashed #cbd5e1; padding-top: 15px;">
+                        <div>
+                            <p style="margin: 0 0 5px 0; font-size: 12px; color: #64748b; font-weight: bold; text-transform: uppercase;">Date</p>
+                            <p id="ticket-date" style="margin: 0; font-weight: 800; color: #0f172a;"></p>
+                        </div>
+                        <div style="text-align: right;">
+                            <p style="margin: 0 0 5px 0; font-size: 12px; color: #64748b; font-weight: bold; text-transform: uppercase;">Fare Paid</p>
+                            <p style="margin: 0; font-weight: 900; color: #10b981; font-size: 18px;">₹<span id="ticket-fare"></span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="padding: 15px 20px; background: white; border-top: 2px dashed #cbd5e1; display: flex; gap: 10px;">
+                <button class="primary-btn" onclick="window.print()" style="flex: 1; font-size: 16px; padding: 12px;">🖨️ Print / PDF</button>
+                <button class="danger-btn" onclick="closeTicketModal()" style="flex: 1; font-size: 16px; padding: 12px;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="seat-modal" class="modal hidden">
+        <div class="modal-content" style="max-width: 350px;">
+            <h2 style="text-align:center; margin-top:0;">💺 Select Your Seat</h2>
+            <div style="background: #f1f5f9; padding: 15px; border-radius: 12px; border: 2px solid #cbd5e1;">
+                <div style="text-align: center; margin-bottom: 15px; font-size: 20px;">🚘 <span style="font-size:12px; color:#64748b; font-weight:bold;">DRIVER</span></div>
+                <div id="seat-grid" style="display: grid; grid-template-columns: 1fr 1fr 20px 1fr 1fr; gap: 10px; margin-bottom: 15px;"></div>
+            </div>
+            <div class="flex-gap mt-10">
+                <button class="primary-btn" onclick="confirmSeat()" style="flex:1;">Confirm Seat</button>
+                <button class="danger-btn" onclick="closeSeatModal()" style="flex:1;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notif-modal" class="modal hidden">
+        <div class="modal-content" style="max-width: 400px;">
+            <h2 style="margin-top:0;">🔔 Live Announcements</h2>
+            <div id="notif-list" style="max-height: 300px; overflow-y: auto; margin-bottom: 15px;"></div>
+            <button class="primary-btn" onclick="closeNotifModal()" style="width: 100%; padding: 12px;">Close Window</button>
+        </div>
+    </div>
+    <script type="module">
+        // Import the core Firebase functions
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
+        // Import Firestore (The database for your buses, tickets, and routes)
+        import { getFirestore, doc, getDoc, setDoc, enableIndexedDbPersistence } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+        
+        // Your specific config from your screenshot
+        const firebaseConfig = {
+    apiKey: "AIzaSyBFTaBNX7p3VVWNjyYc8mfz9HNeWAxsmM4",
+    authDomain: "smart-bus-transport-management.firebaseapp.com",
+    projectId: "smart-bus-transport-management",
+    storageBucket: "smart-bus-transport-management.firebasestorage.app",
+    messagingSenderId: "836403894780",
+    appId: "1:836403894780:web:175ea6ba921c2d9630fa79",
+    measurementId: "G-9ZWZFJ8W9X"
+};
+        
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        
+        // 🛑 CRITICAL: Enable Offline Mode so no data is lost during trips
+        enableIndexedDbPersistence(db).catch((err) => {
+            console.error("Persistence failed:", err.code);
+        });
+        
+        // Export to window so main.js can use 'db'
+        window.db = db;
+        window.fs = { doc, getDoc, setDoc };
+        console.log("🔥 Firebase Connected to MLT App!");
+    </script>
+    
+    <script src="main.js"></script>
+</body>
+</html>
